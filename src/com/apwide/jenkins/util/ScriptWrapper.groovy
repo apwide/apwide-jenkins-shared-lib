@@ -20,7 +20,8 @@ class ScriptWrapper {
     }
 
     def httpRequest(Map params) {
-        def requestParams = params << [consoleLogResponseBody: isLogEnabled()]
+        def customHeaders = (params.customHeaders ?: []) + [[name: 'X-APW-AGENT', value: 'Golive Jenkins Shared Lib']]
+        def requestParams = params << [consoleLogResponseBody: isLogEnabled(), customHeaders: customHeaders]
         return script.httpRequest(requestParams)
     }
 
